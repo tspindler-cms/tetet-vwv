@@ -11,7 +11,7 @@ return {
 	{
 		{
 			file  	 	= 'b57g';
-			life  	 	= 20; -- lifebar
+			life  	 	= 8; -- lifebar
 			vis   	 	= 3; -- visibility gain.
 			desrt    	= 'b57g-dstr'; -- Name of destroyed object file name
 			fire  	 	= { 300, 2}; -- Fire on the ground after destoyed: 300sec 2m
@@ -58,13 +58,13 @@ return {
 	has_speedbrake	            = true,
 
 	tand_gear_max = 0.57735026919, -- tan(30 deg), nose steering arg 2
-	nose_gear_pos                            = {6.295, -1.525, 0.000}, -- extended tire; the wheel shell is parented to the oleo and stays on this contact
+	nose_gear_pos                            = {6.295, -1.635, 0.000}, -- 11 cm lower than the extended tire, so the parked nose sits 11 cm higher. The wheel shell is parented to the oleo and stays on this contact
 	nose_gear_amortizer_direct_stroke        =  0.200, -- compression, wheel 20 cm up
 	nose_gear_amortizer_reversal_stroke      =  0.010, -- reference is already fully extended
 	nose_gear_amortizer_normal_weight_stroke =  0.080, --- static sag. Zero sat on the extension stop, so touchdown kicked the aircraft back up
 	nose_gear_wheel_diameter                 = 0.650, -- arg 76
 
-	main_gear_pos                            = {2.030, -1.477, 2.454}, -- extended tire; the wheel shell is parented to the oleo and stays on this contact
+	main_gear_pos                            = {2.030, -1.627, 2.454}, -- 15 cm lower than the extended tire, so the parked mains sit 15 cm higher. The wheel shell is parented to the oleo and stays on this contact
 	main_gear_amortizer_direct_stroke        =  0.300, -- compression, wheel 30 cm up
 	main_gear_amortizer_reversal_stroke      =  0.010,
 	main_gear_amortizer_normal_weight_stroke =  0.120, -- static sag, same reason as the nose
@@ -182,8 +182,8 @@ return {
 
 	-- Args 0, 3 and 5 also drive the doors and main-gear side stays.
 	-- Wheel spin is 76 (nose) and 77 (mains). Compression is 1, 4 and 6. Steering is 2.
-	-- Arg 38 at 1 hides the canopy. Bailout sets that argument itself.
-	-- Close/Open/Board are what let the crew climb out after the aircraft is parked.
+	-- Arg 38 at 0.9 holds the canopy open. That mesh stays drawn until 0.91.
+	-- Seated crew drops out sooner: the group above 0.8, each body above 0.4.
 	doors_transmission = "Mechanical",
 	doors_movement = 2,
 	bomb_bay_movement = 2,
@@ -191,9 +191,10 @@ return {
 		Door0 = {
 			{Transition = {"Close", "Open"},  Sequence = {{C = {{"Arg", 38, "to", 0.9, "in", 2.0}}}}, Flags = {"Reversible"}},
 			{Transition = {"Open", "Close"},  Sequence = {{C = {{"Arg", 38, "to", 0.0, "in", 2.0}}}}, Flags = {"Reversible", "StepsBackwards"}},
-			{Transition = {"Open", "Board"},  Sequence = {{C = {{"Sleep", "for", 45.0}}}}},
-			{Transition = {"Board", "Open"},  Sequence = {{C = {{"Sleep", "for", 0.0}}}}},
-			{Transition = {"Any", "Bailout"}, Sequence = {{C = {{"Arg", 38, "set", 1.0}}}}},
+			{Transition = {"Close", "Board"}, Sequence = {{C = {{"Arg", 38, "to", 0.9, "in", 2.0}}}, {C = {{"Arg", 50, "set", 1.0}, {"Arg", 701, "set", 1.0}}}, {C = {{"Sleep", "for", 45.0}}}}},
+			{Transition = {"Open", "Board"},  Sequence = {{C = {{"Arg", 50, "set", 1.0}, {"Arg", 701, "set", 1.0}}}, {C = {{"Sleep", "for", 45.0}}}}},
+			{Transition = {"Board", "Open"},  Sequence = {{C = {{"Arg", 50, "set", 0.0}, {"Arg", 701, "set", 0.0}}}}},
+			{Transition = {"Any", "Bailout"}, Sequence = {{C = {{"Arg", 38, "set", 1.0}, {"Arg", 50, "set", 1.0}, {"Arg", 701, "set", 1.0}}}}},
 		},
 		Door1 = {DuplicateOf = "Door0"},
 		BombBay = {
@@ -411,28 +412,28 @@ return {
 
 	--damage , index meaning see in  Scripts\Aircrafts\_Common\Damage.lua
 	Damage = verbose_to_dmg_properties({
-        ["COCKPIT"]             = {critical_damage = 2,args =  { 65}},
-        ["NOSE_CENTER"]         = {critical_damage = 3,args =  {146}},
+        ["COCKPIT"]             = {critical_damage = 1,args =  { 65}},
+        ["NOSE_CENTER"]         = {critical_damage = 2,args =  {146}},
 
-        ["WING_L_OUT"]          = {critical_damage = 10,args =  {223},deps_cells = {"FLAP_L_IN","WING_L_PART_OUT"}},
-        ["WING_R_OUT"]          = {critical_damage = 10,args =  {213},deps_cells = {"FLAP_R_IN","WING_R_PART_OUT"}},
+        ["WING_L_OUT"]          = {critical_damage = 4,args =  {223},deps_cells = {"FLAP_L_IN","WING_L_PART_OUT"}},
+        ["WING_R_OUT"]          = {critical_damage = 4,args =  {213},deps_cells = {"FLAP_R_IN","WING_R_PART_OUT"}},
         ["WING_L_PART_OUT"]     = {critical_damage = 3, args =  {221}},
         ["WING_R_PART_OUT"]     = {critical_damage = 3, args =  {231}},
-        ["FLAP_L_IN"]           = {critical_damage = 4, args =  {227}},
-        ["FLAP_R_IN"]           = {critical_damage = 4, args =  {217}},
+        ["FLAP_L_IN"]           = {critical_damage = 2, args =  {227}},
+        ["FLAP_R_IN"]           = {critical_damage = 2, args =  {217}},
 
-        ["FUSELAGE_BOTTOM"]     = {critical_damage = 8, args =  {152}},
-        ["FUSELAGE_CENTR_TOP"]  = {critical_damage = 8, args =  {151}},
+        ["FUSELAGE_BOTTOM"]     = {critical_damage = 3, args =  {152}},
+        ["FUSELAGE_CENTR_TOP"]  = {critical_damage = 3, args =  {151}},
 		["FUSELAGE_AFT"]        = {critical_damage = 2, args =  {155}},
 
-        ["FIN_TOP"]             = {critical_damage = 3, args =  {244}},
-		["FIN_BOTTOM"]          = {critical_damage = 3, args =  {245}},
+        ["FIN_TOP"]             = {critical_damage = 2, args =  {244}},
+		["FIN_BOTTOM"]          = {critical_damage = 2, args =  {245}},
 
-		["ENGINE_L"]            = {critical_damage = 4, args =  {167}},
-        ["ENGINE_R"]            = {critical_damage = 4, args =  {161}},
+		["ENGINE_L"]            = {critical_damage = 2, args =  {167}},
+        ["ENGINE_R"]            = {critical_damage = 2, args =  {161}},
 
-        ["STABILIZER_L_IN"]     = {critical_damage = 3, args =  {235}},
-        ["STABILIZER_R_IN"]     = {critical_damage = 3, args =  {233}},
+        ["STABILIZER_L_IN"]     = {critical_damage = 2, args =  {235}},
+        ["STABILIZER_R_IN"]     = {critical_damage = 2, args =  {233}},
 
 		["WHEEL_FRONT"]         = {critical_damage = 1, args =  {246}},
 		["WHEEL_LEFT"]          = {critical_damage = 1, args =  {247}},
