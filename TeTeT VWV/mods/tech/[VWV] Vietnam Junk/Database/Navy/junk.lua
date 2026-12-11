@@ -39,26 +39,17 @@ GT.ICLS = false; -- IF it has ICLS say true if not say false or not have this en
 
 GT.distFindObstacles = 120;
 
--- smoke density and position
---GT.exhaust = {
---	[1] = { size = 0.60, pos = {9.654,  17.13, 0}},
---	[2] = { size = 0.60, pos = {-8.024, 15.01, 0}}
---};
-
 GT.animation_arguments = {
 	nav_lights = 0,
 	water_propeller = 14,
 };
---[[GT.radar1_period = 2; --speed
-GT.radar2_period = 4;
-GT.radar3_period = 4;]]
 
 --Damage Model
 GT.DM = {
-	{ area_name = "hull", area_arg = 2001, area_life = 300},
-	{ area_name = "deck", area_arg = 2002, area_life = 120},
-	{ area_name = "sail", area_arg = 2003, area_life = 20},
-	{ area_name = "mast", area_arg = 2004, area_life = 50},
+	{ area_name = "hull", area_arg = 2001, area_life = 30},
+	{ area_name = "deck", area_arg = 2002, area_life = 12},
+	{ area_name = "sail", area_arg = 2003, area_life = 2},
+	{ area_name = "mast", area_arg = 2004, area_life = 5},
 };
 -------------------------------------------------------------------------
 

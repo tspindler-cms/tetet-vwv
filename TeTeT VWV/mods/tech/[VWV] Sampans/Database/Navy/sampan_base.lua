@@ -5,7 +5,7 @@ set_recursive_metatable(GT, GT_t.generic_ship) -- all ships have this
 
 GT.visual = {}
 GT.visual.shape = "sampan_open"  -- name of LODs lua
-GT.visual.shape_dstr = "" -- if there is a destruction model it goes here
+GT.visual.shape_dstr = "sampan_open_destroyed" -- if there is a destruction model it goes here
 
 GT.life = 4.0; -- hit points
 GT.mass = 200.0; -- KGs
@@ -42,7 +42,7 @@ GT.animation_arguments = {
 
 --Damage Model
 GT.DM = {
-	{ area_name = "Sampan", area_arg = 2001, area_life = 300},
+	{ area_name = "Sampan", area_arg = 2001, area_life = 2, area_fire = { pos = {0.0, 0.0, 0.0}, size = 0.25},},
 };
 -------------------------------------------------------------------------
 
