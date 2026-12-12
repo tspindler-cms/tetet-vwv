@@ -119,4 +119,28 @@ GT.attribute = {wsType_Ground,wsType_SAM,wsType_Gun,WSTYPE_PLACEHOLDER,
                                 };
 GT.category = "Air Defence";
 
-add_surface_unit(GT)
+add_surface_unit(GT);
+
+local GT_crew = GT;
+GT = {};
+set_recursive_metatable(GT, GT_crew);
+GT.Name = "VWV_DSHK_HMG_NOCREW";
+GT.DisplayName = _("[VWV] DShK HMG (no crew)");
+GT.DisplayNameShort = _("DShK (nc)");
+GT.visual.shape = "vwv_dshk_noCrew";
+GT.shape_table_data =
+{
+    {
+        file = GT.visual.shape,
+        username = GT.Name,
+        desrt = GT.visual.shape_dstr,
+        classname = "lLandVehicle",
+        positioning = "ONLYHEIGTH",
+        life = 2
+    },
+    {
+        name = GT.visual.shape_dstr,
+        file = GT.visual.shape_dstr
+    }
+};
+add_surface_unit(GT);
