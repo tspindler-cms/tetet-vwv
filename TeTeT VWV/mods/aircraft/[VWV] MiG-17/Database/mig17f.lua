@@ -316,7 +316,7 @@ local vwv_mig17f = {
 		engine = {
 			typeng				= 1,				-- [enum] 1=Turbojet
 			Nominal_RPM			= 11560.0,
-			Nmg					= 22.0,				-- [%] RPM at idle
+			Nmg					= 44.0,				-- [%] RPM at idle
 			Startup_Duration	= 35.0,
 			Shutdown_Duration	= 62.0,
 			MinRUD				= 0,				-- [0-1] Min throttle
