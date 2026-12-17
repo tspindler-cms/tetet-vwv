@@ -51,7 +51,7 @@ for i=2,30 do -- 30x30 clips, 900 rounds
 	__LN.PL[i] = {};
 	set_recursive_metatable(__LN.PL[i], __LN.PL[1]);
 end
-__LN.BR[1] = { {pos = {0.0, 0.0 ,0.0} } }; -- -- 'POINT_GUN_01'
+__LN.BR[1] = {pos = {0.0, 0.0 ,0.0}}; -- -- 'POINT_GUN_01'
 
 
 -- GT.WS[2] Left
@@ -75,7 +75,7 @@ for i=2,30 do -- 30x30 clips, 900 rounds
 	__LN.PL[i] = {};
 	set_recursive_metatable(__LN.PL[i], __LN.PL[1]);
 end
-__LN.BR[1] = { {pos = {0.0, 0.0 ,0.0} } }; -- 'POINT_GUN_02'
+__LN.BR[1] = {pos = {0.0, 0.0 ,0.0}}; -- 'POINT_GUN_02'
 
 
 -- GT.WS[3] Right
@@ -99,7 +99,7 @@ for i=2,30 do -- 30x30 clips, 900 rounds
 	__LN.PL[i] = {};
 	set_recursive_metatable(__LN.PL[i], __LN.PL[1]);
 end
-__LN.BR[1] = { {pos = {0.0, 0.0 ,0.0} } }; -- 'POINT_GUN_03'
+__LN.BR[1] = {pos = {0.0, 0.0 ,0.0}}; -- 'POINT_GUN_03'
 
 -----------------------------------------------------------------------------------------------------
 GT.Name = "vap_vc_bunker_single"
